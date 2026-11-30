@@ -5,6 +5,7 @@ import Layout from './components/Layout'
 import QuemSomos from './pages/QuemSomos'
 import MarketSize from './pages/MarketSize'
 import Persona from './pages/Persona'
+import Ganhos from './pages/Ganhos'
 import FontesReceita from './pages/FontesReceita'
 import Onboarding from './pages/Onboarding'
 import Home from './pages/Home'
@@ -37,6 +38,10 @@ function AppShell() {
 
   if (state.introStage === 'persona') {
     return <Persona onContinue={() => dispatch({ type: 'ADVANCE_INTRO' })} />
+  }
+
+  if (state.introStage === 'gains') {
+    return <Ganhos onContinue={() => dispatch({ type: 'ADVANCE_INTRO' })} />
   }
 
   if (state.introStage === 'market') {

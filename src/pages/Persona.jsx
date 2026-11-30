@@ -1,6 +1,7 @@
-import { Ear, MessageCircle, Frown, TrendingUp, Lightbulb, ArrowRight, UserRound } from 'lucide-react'
+import { Ear, MessageCircle, Frown, ArrowRight, UserRound } from 'lucide-react'
 import SlideShell from '../components/SlideShell'
-import { GLASS, GLASS_COLOR } from '../styles/glass'
+import PersonaColumn from '../components/PersonaColumn'
+import { GLASS_COLOR } from '../styles/glass'
 
 const HEARS = [
   'Filhos: "Anota a lista, mãe!"',
@@ -30,59 +31,10 @@ const PAINS = [
   'Frustração e perda de tempo com compras incompletas',
 ]
 
-const GAINS = [
-  'Lista de compras organizada e sempre acessível',
-  'Lembretes para não esquecer produtos',
-  'Registrar com facilidade o que está acabando',
-  'Economizar tempo e evitar deslocamentos',
-  'Mais autonomia e tranquilidade',
-  'Plataforma simples e intuitiva',
-  'Segurança de que não esqueceu nada',
-]
-
-const GAIN_CREATORS = [
-  'Mais organização da rotina doméstica',
-  'Praticidade ao criar e consultar listas',
-  'Economia de tempo no planejamento',
-  'Mais autonomia e independência',
-  'Tranquilidade e segurança nas compras',
-  'Controle dos produtos de limpeza da casa',
-]
-
-const TONE_STYLES = {
-  navy: { chip: 'bg-navy-light text-navy', dot: 'bg-navy' },
-  emerald: { chip: 'bg-emerald-light text-emerald-dark', dot: 'bg-emerald' },
-  alert: { chip: 'bg-alert-light text-alert', dot: 'bg-alert' },
-  amber: { chip: 'bg-amber-light text-amber', dot: 'bg-amber' },
-  violet: { chip: 'bg-violet-100 text-violet-700', dot: 'bg-violet-500' },
-}
-
-function PersonaColumn({ icon: Icon, title, items, tone, className = '' }) {
-  const styles = TONE_STYLES[tone]
-  return (
-    <div className={`${GLASS} flex flex-col min-h-0 rounded-3xl p-4 ${className}`}>
-      <div
-        className={`inline-flex items-center gap-1.5 self-start ${styles.chip} rounded-full px-3 py-1 mb-3 font-bold text-sm`}
-      >
-        <Icon size={16} />
-        {title}
-      </div>
-      <ul className="flex flex-col gap-1.5 overflow-y-auto min-h-0">
-        {items.map((item) => (
-          <li key={item} className="flex items-start gap-2 text-sm leading-snug">
-            <span className={`mt-1.5 w-1.5 h-1.5 rounded-full ${styles.dot} shrink-0`} />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
 export default function Persona({ onContinue }) {
   return (
-    <SlideShell step={2} totalSteps={4}>
-      <div className="flex flex-col gap-4">
+    <SlideShell step={2} totalSteps={5}>
+      <div className="flex flex-col h-full gap-4">
         <div className="text-center shrink-0">
           <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-ink leading-tight">
             Para quem é este sistema?
@@ -99,18 +51,10 @@ export default function Persona({ onContinue }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-3 gap-4 flex-1 min-h-0">
           <PersonaColumn icon={Ear} title="Escuta" items={HEARS} tone="navy" />
           <PersonaColumn icon={MessageCircle} title="Diz e Faz" items={SAYS_AND_DOES} tone="emerald" />
           <PersonaColumn icon={Frown} title="Dores" items={PAINS} tone="alert" />
-          <PersonaColumn icon={TrendingUp} title="Ganhos" items={GAINS} tone="amber" />
-          <PersonaColumn
-            icon={Lightbulb}
-            title="Criadores de Ganhos"
-            items={GAIN_CREATORS}
-            tone="violet"
-            className="col-span-2"
-          />
         </div>
 
         <div className="flex justify-center shrink-0">

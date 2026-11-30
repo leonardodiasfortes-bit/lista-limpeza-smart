@@ -32,7 +32,7 @@ function initialsOf(name) {
 
 export default function QuemSomos({ onContinue }) {
   return (
-    <SlideShell step={1} totalSteps={4}>
+    <SlideShell step={1} totalSteps={5}>
       <div className="flex flex-col items-center text-center gap-5">
         <img src={logoFull} alt="KL's — Sua lista inteligente" className="h-24 w-auto" />
 

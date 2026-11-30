@@ -32,7 +32,7 @@ const TONE_STYLES = {
 
 export default function FontesReceita({ onRestart }) {
   return (
-    <SlideShell step={4} totalSteps={4}>
+    <SlideShell step={5} totalSteps={5}>
       <div className="flex flex-col h-full items-center justify-center gap-6">
         <div className="text-center shrink-0">
           <div className="bg-emerald text-white rounded-2xl p-2.5 inline-flex mb-3">
