@@ -35,12 +35,12 @@ function AppShell() {
     return <QuemSomos onContinue={() => dispatch({ type: 'ADVANCE_INTRO' })} />
   }
 
-  if (state.introStage === 'market') {
-    return <MarketSize onContinue={() => dispatch({ type: 'ADVANCE_INTRO' })} />
-  }
-
   if (state.introStage === 'persona') {
     return <Persona onContinue={() => dispatch({ type: 'ADVANCE_INTRO' })} />
+  }
+
+  if (state.introStage === 'market') {
+    return <MarketSize onContinue={() => dispatch({ type: 'ADVANCE_INTRO' })} />
   }
 
   if (state.introStage === 'revenue') {
