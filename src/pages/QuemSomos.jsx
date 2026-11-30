@@ -1,17 +1,23 @@
 import { ArrowRight } from 'lucide-react'
 import SlideShell from '../components/SlideShell'
 import logoFull from '../assets/logo-klss.png'
+import avatarKeven from '../assets/avatars/avatar-1.jpg'
+import avatarLeticia from '../assets/avatars/avatar-2.jpg'
+import avatarLea from '../assets/avatars/avatar-3.jpg'
+import avatarCeccon from '../assets/avatars/avatar-4.jpg'
+import avatarDias from '../assets/avatars/avatar-5.jpg'
 
 const MEMBERS = [
-  { name: 'Keven Armani', bio: null, avatar: null },
-  { name: 'Léa Mooz', bio: null, avatar: null },
-  { name: 'Leonardo Ceccon', bio: null, avatar: null },
+  { name: 'Keven Armani', role: 'CEO', bio: null, avatar: avatarKeven },
+  { name: 'Léa Mooz', role: 'COO', bio: null, avatar: avatarLea },
+  { name: 'Leonardo Ceccon', role: 'CFO', bio: null, avatar: avatarCeccon },
   {
     name: 'Leonardo Dias',
+    role: 'CIO',
     bio: 'Profissional do comércio exterior, com habilidade de desenvolvimento e programação.',
-    avatar: null,
+    avatar: avatarDias,
   },
-  { name: 'Leticia Pacheco', bio: null, avatar: null },
+  { name: 'Letícia Pacheco', role: 'COO', bio: null, avatar: avatarLeticia },
 ]
 
 function initialsOf(name) {
@@ -50,6 +56,11 @@ export default function QuemSomos({ onContinue }) {
                 )}
               </div>
               <span className="font-semibold text-ink text-sm text-center leading-tight">{member.name}</span>
+              {member.role && (
+                <span className="text-[10px] font-bold uppercase tracking-wide text-navy bg-navy-light rounded-full px-2 py-0.5">
+                  {member.role}
+                </span>
+              )}
               {member.bio && (
                 <span className="text-[11px] text-slate-500 text-center leading-snug">{member.bio}</span>
               )}
