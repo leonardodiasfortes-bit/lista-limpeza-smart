@@ -17,6 +17,12 @@ export default function PhoneFrame({ children, scrollKey }) {
         className="relative bg-bg overflow-hidden rounded-[56px] border-[14px] border-slate-950 shadow-2xl"
         style={{ width: 'min(390px, 100%)', height: 'min(844px, 100vh - 32px)' }}
       >
+        <div className="absolute inset-0 overflow-hidden rounded-[42px] pointer-events-none">
+          <div className="absolute -top-10 -left-14 w-56 h-56 rounded-full bg-emerald-400/25 blur-3xl" />
+          <div className="absolute top-52 -right-16 w-64 h-64 rounded-full bg-navy/20 blur-3xl" />
+          <div className="absolute bottom-10 left-6 w-48 h-48 rounded-full bg-cyan-300/25 blur-3xl" />
+        </div>
+
         <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-50 w-[120px] h-[32px] bg-black rounded-full" />
 
         <div

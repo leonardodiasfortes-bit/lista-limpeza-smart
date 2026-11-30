@@ -4,6 +4,7 @@ import { FooterAdBanner } from './AdBanner'
 import Modal from './Modal'
 import Logo from './Logo'
 import { useApp } from '../context/AppContext'
+import { GLASS, GLASS_STRONG } from '../styles/glass'
 
 const TABS = [
   { id: 'inicio', label: 'Início', icon: Home },
@@ -23,47 +24,24 @@ export default function Layout({ activeTab, setActiveTab, children, onEndPresent
   }
 
   return (
-    <div className="min-h-full flex flex-col bg-bg text-ink">
-      <header className="sticky top-0 z-40 bg-white border-b-2 border-slate-200 shadow-sm">
-        <div className="max-w-4xl mx-auto px-4 pt-16 pb-2 flex items-center gap-3">
+    <div className="min-h-full flex flex-col text-ink">
+      <header className="sticky top-3 z-40 mx-3">
+        <div className={`${GLASS} rounded-3xl px-4 py-3 flex items-center gap-3`}>
           <Logo />
           <div>
-            <h1 className="text-2xl font-bold leading-tight">KL's</h1>
-            <p className="text-sm text-slate-500 -mt-0.5">Lista de Limpeza Inteligente</p>
+            <h1 className="text-xl font-bold tracking-tight leading-tight">KL's</h1>
+            <p className="text-xs text-slate-500 -mt-0.5">Lista de Limpeza Inteligente</p>
           </div>
         </div>
-        <nav className="max-w-4xl mx-auto px-2 pb-2">
-          <ul className="grid grid-cols-2 gap-2">
-            {TABS.map((tab) => {
-              const Icon = tab.icon
-              const active = activeTab === tab.id
-              return (
-                <li key={tab.id}>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab(tab.id)}
-                    aria-current={active ? 'page' : undefined}
-                    className={`w-full min-h-[48px] flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 font-semibold text-base transition-colors border-2 ${
-                      active
-                        ? 'bg-navy text-white border-navy'
-                        : 'bg-slate-50 text-ink border-slate-200 hover:border-navy'
-                    }`}
-                  >
-                    <Icon size={22} />
-                    <span>{tab.label}</span>
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-        </nav>
       </header>
 
-      <main className="flex-1 max-w-4xl mx-auto w-full px-4 py-6">{children}</main>
+      <main className="flex-1 w-full px-3 pt-4 pb-3">{children}</main>
 
-      <FooterAdBanner />
+      <div className="px-3 pb-3">
+        <FooterAdBanner />
+      </div>
 
-      <footer className="bg-white border-t border-slate-200 py-3 flex flex-col items-center gap-1">
+      <div className="px-3 pb-3 flex items-center justify-center gap-4">
         <button
           type="button"
           onClick={() => setShowResetConfirm(true)}
@@ -80,7 +58,33 @@ export default function Layout({ activeTab, setActiveTab, children, onEndPresent
           <Flag size={14} />
           Encerrar Demonstração
         </button>
-      </footer>
+      </div>
+
+      <nav className="sticky bottom-3 z-40 mx-3">
+        <ul className={`${GLASS_STRONG} rounded-3xl p-2 grid grid-cols-4 gap-1.5`}>
+          {TABS.map((tab) => {
+            const Icon = tab.icon
+            const active = activeTab === tab.id
+            return (
+              <li key={tab.id}>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`w-full min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 font-semibold transition-all ${
+                    active
+                      ? 'bg-navy text-white shadow-[0_0_16px_rgba(30,64,175,0.45)]'
+                      : 'text-slate-500 hover:text-navy hover:bg-white/60'
+                  }`}
+                >
+                  <Icon size={20} />
+                  <span className="text-[10px] leading-none text-center">{tab.label}</span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </nav>
 
       <Modal open={showResetConfirm} onClose={() => setShowResetConfirm(false)}>
         <div className="flex items-start gap-3 mb-4">

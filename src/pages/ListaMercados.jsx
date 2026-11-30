@@ -6,6 +6,7 @@ import { formatBRL } from '../utils/format'
 import Modal from '../components/Modal'
 import ProductIcon from '../components/ProductIcon'
 import { SponsoredMarketCard } from '../components/AdBanner'
+import { GLASS, GLASS_SUBTLE } from '../styles/glass'
 
 export default function ListaMercados() {
   const { state, dispatch, products } = useApp()
@@ -55,14 +56,14 @@ export default function ListaMercados() {
     <div className="flex flex-col gap-8">
       <section>
         <div className="flex items-center justify-between flex-wrap gap-3 mb-3">
-          <h2 className="text-2xl font-bold flex items-center gap-2">
+          <h2 className="text-2xl font-bold tracking-tight flex items-center gap-2">
             <ShoppingBag size={26} className="text-navy" />
             Lista Inteligente
           </h2>
           <button
             type="button"
             onClick={() => setShowPicker(true)}
-            className="min-h-[48px] flex items-center gap-2 bg-white border-2 border-navy text-navy font-bold rounded-xl px-4 py-2.5 hover:bg-navy-light transition-colors"
+            className={`${GLASS_SUBTLE} min-h-[48px] flex items-center gap-2 text-navy font-bold rounded-xl px-4 py-2.5 hover:bg-white/70 transition-colors`}
           >
             <PlusCircle size={22} />
             Adicionar item da despensa
@@ -70,9 +71,7 @@ export default function ListaMercados() {
         </div>
 
         {state.shoppingList.length === 0 && (
-          <p className="text-slate-500 bg-white rounded-2xl border-2 border-slate-200 p-5">
-            Sua lista está vazia. Adicione itens da despensa acima.
-          </p>
+          <p className={`${GLASS} text-slate-500 rounded-2xl p-5`}>Sua lista está vazia. Adicione itens da despensa acima.</p>
         )}
 
         <ul className="flex flex-col gap-3">
@@ -81,9 +80,7 @@ export default function ListaMercados() {
             return (
               <li
                 key={item.productId}
-                className={`bg-white rounded-2xl border-2 p-4 shadow-sm flex items-center gap-4 flex-wrap ${
-                  item.checked ? 'border-emerald-300 bg-emerald-light/40' : 'border-slate-200'
-                }`}
+                className={`${item.checked ? 'bg-emerald-light/50 backdrop-blur-xl border border-emerald-300/60 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.8)]' : GLASS} rounded-2xl p-4 flex items-center gap-4 flex-wrap transition-all`}
               >
                 <input
                   type="checkbox"
@@ -101,16 +98,16 @@ export default function ListaMercados() {
                     type="button"
                     onClick={() => dispatch({ type: 'CHANGE_QTY', productId: item.productId, delta: -1 })}
                     aria-label="Diminuir quantidade"
-                    className="w-11 h-11 flex items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200 text-ink"
+                    className="w-11 h-11 flex items-center justify-center rounded-full bg-white/70 hover:bg-white text-ink"
                   >
                     <Minus size={20} />
                   </button>
-                  <span className="w-8 text-center font-bold text-lg">{item.qty}</span>
+                  <span className="w-8 text-center font-bold text-lg tabular-nums">{item.qty}</span>
                   <button
                     type="button"
                     onClick={() => dispatch({ type: 'CHANGE_QTY', productId: item.productId, delta: 1 })}
                     aria-label="Aumentar quantidade"
-                    className="w-11 h-11 flex items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200 text-ink"
+                    className="w-11 h-11 flex items-center justify-center rounded-full bg-white/70 hover:bg-white text-ink"
                   >
                     <Plus size={20} />
                   </button>
@@ -130,24 +127,26 @@ export default function ListaMercados() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold mb-3">Comparador de Mercados Parceiros</h2>
+        <h2 className="text-2xl font-bold tracking-tight mb-3">Comparador de Mercados Parceiros</h2>
         <div className="grid grid-cols-1 gap-4 mb-4">
           {totals.map((market) => {
             const isCheapest = market.id === cheapest.id && state.shoppingList.length > 0
             return (
               <div
                 key={market.id}
-                className={`rounded-2xl p-5 border-2 shadow-sm relative ${
-                  isCheapest ? 'border-emerald bg-emerald-light' : 'border-slate-200 bg-white'
+                className={`rounded-2xl p-5 relative transition-all ${
+                  isCheapest
+                    ? 'bg-emerald-light/60 backdrop-blur-xl border border-emerald-300/70 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.8),0_0_24px_rgba(5,150,105,0.25)]'
+                    : GLASS
                 }`}
               >
                 {isCheapest && (
-                  <span className="absolute -top-3 right-4 bg-emerald text-white text-xs font-bold rounded-full px-3 py-1 flex items-center gap-1 shadow">
+                  <span className="absolute -top-3 right-4 bg-emerald text-white text-xs font-bold rounded-full px-3 py-1 flex items-center gap-1 shadow-[0_0_14px_rgba(5,150,105,0.5)]">
                     <BadgeCheck size={14} /> Mais barato
                   </span>
                 )}
-                <p className="font-bold text-lg mb-1">{market.name}</p>
-                <p className="text-3xl font-extrabold text-ink">{formatBRL(market.total)}</p>
+                <p className="font-bold text-lg mb-1 tracking-tight">{market.name}</p>
+                <p className="text-3xl font-extrabold text-ink tabular-nums">{formatBRL(market.total)}</p>
                 {isCheapest && savings > 0 && (
                   <p className="text-emerald-dark font-semibold mt-2">
                     Economize {formatBRL(savings)} em relação ao mais caro

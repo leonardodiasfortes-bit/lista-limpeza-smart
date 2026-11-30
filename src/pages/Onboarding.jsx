@@ -4,6 +4,7 @@ import { useApp } from '../context/AppContext'
 import { CONSUMPTION_LEVELS, INCOME_RANGES, EXAMPLE_PROFILE } from '../data/initialData'
 import Stepper from '../components/Stepper'
 import Logo from '../components/Logo'
+import { GLASS, GLASS_SUBTLE } from '../styles/glass'
 
 const CONSUMPTION_ICONS = { leve: Feather, moderado: SprayCan, intenso: Flame }
 
@@ -39,13 +40,13 @@ export default function Onboarding() {
   }
 
   return (
-    <div className="min-h-full bg-bg text-ink flex flex-col items-center px-4 pt-16 pb-8">
+    <div className="min-h-full text-ink flex flex-col items-center px-4 pt-16 pb-8">
       <div className="w-full max-w-2xl">
         <div className="flex justify-end mb-4">
           <button
             type="button"
             onClick={fillExample}
-            className="min-h-[44px] flex items-center gap-2 text-navy font-semibold bg-navy-light rounded-full px-4 py-2 hover:bg-blue-200 transition-colors"
+            className={`${GLASS_SUBTLE} min-h-[44px] flex items-center gap-2 text-navy font-semibold rounded-full px-4 py-2 hover:bg-white/70 transition-colors`}
           >
             <Wand2 size={18} />
             Preencher exemplo rápido
@@ -54,9 +55,9 @@ export default function Onboarding() {
 
         <div className="flex items-center gap-3 mb-3">
           <Logo />
-          <span className="font-bold text-lg text-emerald-dark">KL's</span>
+          <span className="font-bold text-lg text-emerald-dark tracking-tight">KL's</span>
         </div>
-        <h1 className="text-3xl font-extrabold mb-2 leading-tight">
+        <h1 className="text-3xl font-extrabold tracking-tight mb-2 leading-tight">
           Bem-vindo! Vamos preparar sua despensa inteligente
         </h1>
         <p className="text-slate-600 text-lg mb-8">
@@ -64,7 +65,7 @@ export default function Onboarding() {
         </p>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-8">
-          <section className="bg-white rounded-3xl border-2 border-slate-200 p-6 flex flex-col gap-5">
+          <section className={`${GLASS} rounded-3xl p-6 flex flex-col gap-5`}>
             <h2 className="text-xl font-bold">Seus dados</h2>
             <div>
               <label htmlFor="name" className="block font-semibold text-lg mb-2">
@@ -110,8 +111,8 @@ export default function Onboarding() {
             </div>
           </section>
 
-          <section className="bg-white rounded-3xl border-2 border-slate-200 p-6 flex flex-col gap-6">
-            <h2 className="text-xl font-bold">Perfil da casa</h2>
+          <section className={`${GLASS} rounded-3xl p-6 flex flex-col gap-6`}>
+            <h2 className="text-xl font-bold tracking-tight">Perfil da casa</h2>
             <div className="grid gap-6">
               <Stepper label="Pessoas na casa" value={form.people} onChange={(v) => update('people', v)} min={1} />
               <Stepper label="Cômodos" value={form.rooms} onChange={(v) => update('rooms', v)} min={1} />
@@ -119,8 +120,8 @@ export default function Onboarding() {
             </div>
           </section>
 
-          <section className="bg-white rounded-3xl border-2 border-slate-200 p-6 flex flex-col gap-4">
-            <h2 className="text-xl font-bold">Faixa de Renda Mensal</h2>
+          <section className={`${GLASS} rounded-3xl p-6 flex flex-col gap-4`}>
+            <h2 className="text-xl font-bold tracking-tight">Faixa de Renda Mensal</h2>
             <div className="grid gap-3">
               {INCOME_RANGES.map((range) => {
                 const active = form.income === range.id
@@ -142,8 +143,8 @@ export default function Onboarding() {
             </div>
           </section>
 
-          <section className="bg-white rounded-3xl border-2 border-slate-200 p-6 flex flex-col gap-4">
-            <h2 className="text-xl font-bold">Nível de consumo de produtos de limpeza</h2>
+          <section className={`${GLASS} rounded-3xl p-6 flex flex-col gap-4`}>
+            <h2 className="text-xl font-bold tracking-tight">Nível de consumo de produtos de limpeza</h2>
             <div className="grid gap-4">
               {CONSUMPTION_LEVELS.map((level) => {
                 const Icon = CONSUMPTION_ICONS[level.id]

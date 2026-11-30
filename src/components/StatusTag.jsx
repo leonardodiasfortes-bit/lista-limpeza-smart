@@ -1,8 +1,8 @@
 const TONE_STYLES = {
-  alert: 'bg-alert-light text-alert border border-red-300',
-  amber: 'bg-amber-light text-amber border border-amber-300',
-  navy: 'bg-navy-light text-navy border border-blue-300',
-  emerald: 'bg-emerald-light text-emerald-dark border border-emerald-300',
+  alert: 'bg-alert-light/80 backdrop-blur-sm text-alert border border-red-300/70',
+  amber: 'bg-amber-light/80 backdrop-blur-sm text-amber border border-amber-300/70',
+  navy: 'bg-navy-light/80 backdrop-blur-sm text-navy border border-blue-300/70',
+  emerald: 'bg-emerald-light/80 backdrop-blur-sm text-emerald-dark border border-emerald-300/70',
 }
 
 export default function StatusTag({ label, tone }) {

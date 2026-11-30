@@ -5,6 +5,7 @@ import ProgressBar from '../components/ProgressBar'
 import StatusTag from '../components/StatusTag'
 import ProductIcon from '../components/ProductIcon'
 import { formatBRL } from '../utils/format'
+import { GLASS, GLASS_SUBTLE } from '../styles/glass'
 
 export default function Home() {
   const { state, products } = useApp()
@@ -16,7 +17,7 @@ export default function Home() {
     <div className="flex flex-col gap-6">
       {profile && (
         <section>
-          <h2 className="text-2xl font-bold leading-tight">Olá, {firstName}!</h2>
+          <h2 className="text-2xl font-bold tracking-tight leading-tight">Olá, {firstName}!</h2>
           <p className="text-slate-600">
             Casa com {profile.people} pessoas • {profile.rooms} cômodos • {profile.bathrooms} banheiros • Consumo{' '}
             {consumptionLabel}
@@ -24,19 +25,40 @@ export default function Home() {
         </section>
       )}
 
-      <section className="grid grid-cols-1 gap-4">
-        <div className="rounded-3xl bg-emerald text-white p-6 shadow-md flex items-start gap-4">
-          <PiggyBank size={40} className="shrink-0" />
-          <div>
-            <p className="text-base font-medium opacity-90">Economia no mês</p>
-            <p className="text-3xl font-extrabold leading-tight">{formatBRL(state.impact.savings)}</p>
+      <section className="flex flex-col gap-3">
+        <div className={`${GLASS} relative overflow-hidden rounded-3xl p-6 bg-emerald/90 text-white`}>
+          <div className="relative z-10 flex items-start gap-4">
+            <PiggyBank size={36} className="shrink-0" />
+            <div>
+              <p className="text-sm font-medium opacity-90">Economia no mês</p>
+              <p className="text-4xl font-extrabold tracking-tight tabular-nums leading-tight">
+                {formatBRL(state.impact.savings)}
+              </p>
+            </div>
           </div>
+          <svg
+            viewBox="0 0 200 50"
+            className="absolute bottom-0 left-0 w-full h-16 opacity-30"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0 40 L25 32 L50 36 L75 20 L100 26 L125 12 L150 18 L175 6 L200 10"
+              fill="none"
+              stroke="white"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </div>
-        <div className="rounded-3xl bg-navy text-white p-6 shadow-md flex items-start gap-4">
-          <Recycle size={40} className="shrink-0" />
+
+        <div className={`${GLASS_SUBTLE} rounded-2xl p-4 flex items-center gap-3`}>
+          <div className="bg-navy text-white rounded-2xl p-2.5 shrink-0">
+            <Recycle size={22} />
+          </div>
           <div>
-            <p className="text-base font-medium opacity-90">Sustentabilidade</p>
-            <p className="text-3xl font-extrabold leading-tight">
+            <p className="text-xs font-medium text-slate-500">Sustentabilidade</p>
+            <p className="text-lg font-extrabold tracking-tight tabular-nums text-ink leading-tight">
               {state.impact.packagesAvoided} embalagens plásticas evitadas
             </p>
           </div>
@@ -44,7 +66,7 @@ export default function Home() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold mb-3 flex items-center gap-2">
+        <h2 className="text-2xl font-bold tracking-tight mb-3 flex items-center gap-2">
           <Box size={26} className="text-navy" />
           Minha Despensa
         </h2>
@@ -53,19 +75,19 @@ export default function Home() {
             const product = products[productId]
             const status = getStatus(percent)
             return (
-              <div key={productId} className="bg-white rounded-2xl border-2 border-slate-200 p-4 shadow-sm flex gap-3">
+              <div key={productId} className={`${GLASS} rounded-2xl p-4 flex gap-3`}>
                 <ProductIcon productId={productId} size={52} />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-3 flex-wrap mb-2">
-                    <p className="font-bold text-lg">{product.name}</p>
+                    <p className="font-bold text-lg tracking-tight">{product.name}</p>
                     <StatusTag label={status.label} tone={status.tone} />
                   </div>
                   <div className="flex items-center gap-3">
                     <ProgressBar percent={percent} tone={status.tone} />
-                    <span className="font-semibold text-slate-600 w-16 text-right">{percent}%</span>
+                    <span className="font-semibold text-slate-600 w-16 text-right tabular-nums">{percent}%</span>
                   </div>
                   <p className="text-slate-500 mt-2">
-                    Dura em média <strong className="text-ink">{computeDuration(productId, profile)} dias</strong> com
+                    Dura em média <strong className="text-ink tabular-nums">{computeDuration(productId, profile)} dias</strong> com
                     seu perfil
                   </p>
                 </div>

@@ -1,5 +1,6 @@
 import { createPortal } from 'react-dom'
 import { PHONE_OVERLAY_ID } from './PhoneFrame'
+import { GLASS_STRONG } from '../styles/glass'
 
 export default function Modal({ open, onClose, children }) {
   if (!open) return null
@@ -15,7 +16,7 @@ export default function Modal({ open, onClose, children }) {
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-3xl shadow-2xl max-w-lg w-full p-6 max-h-full overflow-y-auto"
+        className={`${GLASS_STRONG} rounded-3xl max-w-lg w-full p-6 max-h-full overflow-y-auto`}
         onClick={(e) => e.stopPropagation()}
       >
         {children}
