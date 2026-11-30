@@ -27,7 +27,7 @@ export default function PhoneFrame({ children, scrollKey }) {
 
         <div
           ref={scrollRef}
-          className="absolute inset-0 overflow-y-auto overflow-x-hidden rounded-[42px]"
+          className="no-scrollbar absolute inset-0 overflow-y-auto overflow-x-hidden rounded-[42px]"
           style={{ zoom: 0.8 }}
         >
           {children}

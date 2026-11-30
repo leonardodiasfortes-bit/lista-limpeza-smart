@@ -28,3 +28,12 @@ input:focus-visible {
   outline: 3px solid #1E40AF;
   outline-offset: 2px;
 }
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
