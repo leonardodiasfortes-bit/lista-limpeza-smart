@@ -1,10 +1,12 @@
+import logoIcon from '../assets/logo-icon.png'
+
 export default function Logo({ size = 44, className = '' }) {
   return (
-    <div
-      className={`bg-emerald text-white rounded-2xl flex items-center justify-center font-extrabold shrink-0 ${className}`}
-      style={{ width: size, height: size, fontSize: size * 0.38 }}
-    >
-      KL
-    </div>
+    <img
+      src={logoIcon}
+      alt="KL's"
+      className={`shrink-0 object-contain ${className}`}
+      style={{ width: size, height: size }}
+    />
   )
 }
