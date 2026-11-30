@@ -10,3 +10,12 @@ export const GLOW = {
   amber: 'shadow-[0_0_18px_rgba(217,119,6,0.45)]',
   alert: 'shadow-[0_0_18px_rgba(220,38,38,0.45)]',
 }
+
+// Solid-color "hero" cards: a vivid background with a glassy specular
+// highlight, instead of the translucent white panels above (mixing the
+// two on one element makes the background fight itself).
+export const GLASS_COLOR = {
+  emerald:
+    'bg-emerald border border-white/25 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35),0_10px_35px_rgba(5,150,105,0.35)]',
+  navy: 'bg-navy border border-white/25 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35),0_10px_35px_rgba(30,64,175,0.35)]',
+}

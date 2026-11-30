@@ -5,7 +5,7 @@ import ProgressBar from '../components/ProgressBar'
 import StatusTag from '../components/StatusTag'
 import ProductIcon from '../components/ProductIcon'
 import { formatBRL } from '../utils/format'
-import { GLASS, GLASS_SUBTLE } from '../styles/glass'
+import { GLASS, GLASS_SUBTLE, GLASS_COLOR } from '../styles/glass'
 
 export default function Home() {
   const { state, products } = useApp()
@@ -26,7 +26,7 @@ export default function Home() {
       )}
 
       <section className="flex flex-col gap-3">
-        <div className={`${GLASS} relative overflow-hidden rounded-3xl p-6 bg-emerald/90 text-white`}>
+        <div className={`${GLASS_COLOR.emerald} relative overflow-hidden rounded-3xl p-6 text-white`}>
           <div className="relative z-10 flex items-start gap-4">
             <PiggyBank size={36} className="shrink-0" />
             <div>

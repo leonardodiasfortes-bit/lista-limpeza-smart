@@ -1,5 +1,6 @@
 import { DatabaseZap, Megaphone, Handshake, Coins, RotateCcw } from 'lucide-react'
 import SlideShell from '../components/SlideShell'
+import { GLASS } from '../styles/glass'
 
 const REVENUE_STREAMS = [
   {
@@ -49,7 +50,7 @@ export default function FontesReceita({ onRestart }) {
             return (
               <div
                 key={stream.title}
-                className="bg-white rounded-3xl border-2 border-slate-200 p-5 shadow-sm flex flex-col items-center text-center gap-3"
+                className={`${GLASS} rounded-3xl p-5 flex flex-col items-center text-center gap-3`}
               >
                 <div className={`rounded-2xl p-3 shrink-0 ${TONE_STYLES[stream.tone]}`}>
                   <Icon size={26} />

@@ -1,5 +1,6 @@
 import { MapPin, Smartphone, Wifi, ArrowRight } from 'lucide-react'
 import SlideShell from '../components/SlideShell'
+import { GLASS } from '../styles/glass'
 
 const FUNNEL = [
   { label: 'População de Curitiba (estimativa 2026)', value: '1.832.183', width: '100%', tone: 'navy' },
@@ -27,7 +28,7 @@ export default function MarketSize({ onContinue }) {
           <h1 className="text-2xl md:text-3xl font-extrabold text-ink leading-tight">Qual o tamanho desse mercado?</h1>
         </div>
 
-        <div className="bg-white rounded-3xl border-2 border-slate-200 p-5 flex flex-col gap-3 flex-1 min-h-0 justify-center">
+        <div className={`${GLASS} rounded-3xl p-5 flex flex-col gap-3 flex-1 min-h-0 justify-center`}>
           {FUNNEL.map((tier) => (
             <div key={tier.label}>
               <div className="flex items-baseline justify-between mb-1 gap-2">
@@ -42,7 +43,7 @@ export default function MarketSize({ onContinue }) {
         </div>
 
         <div className="grid grid-cols-2 gap-4 shrink-0">
-          <div className="bg-white rounded-2xl border-2 border-slate-200 p-4 flex items-center gap-3">
+          <div className={`${GLASS} rounded-2xl p-4 flex items-center gap-3`}>
             <div className="bg-emerald text-white rounded-2xl p-2.5 shrink-0">
               <Smartphone size={22} />
             </div>
@@ -51,7 +52,7 @@ export default function MarketSize({ onContinue }) {
               <p className="text-slate-600 text-sm">têm celular próprio (60+)</p>
             </div>
           </div>
-          <div className="bg-white rounded-2xl border-2 border-slate-200 p-4 flex items-center gap-3">
+          <div className={`${GLASS} rounded-2xl p-4 flex items-center gap-3`}>
             <div className="bg-navy text-white rounded-2xl p-2.5 shrink-0">
               <Wifi size={22} />
             </div>

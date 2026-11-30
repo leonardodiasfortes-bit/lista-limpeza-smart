@@ -6,6 +6,7 @@ import avatarLeticia from '../assets/avatars/avatar-2.jpg'
 import avatarLea from '../assets/avatars/avatar-3.jpg'
 import avatarCeccon from '../assets/avatars/avatar-4.jpg'
 import avatarDias from '../assets/avatars/avatar-5.jpg'
+import { GLASS } from '../styles/glass'
 
 const MEMBERS = [
   { name: 'Keven Armani', role: 'CEO', bio: null, avatar: avatarKeven },
@@ -44,10 +45,7 @@ export default function QuemSomos({ onContinue }) {
 
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3 w-full max-w-4xl mt-1">
           {MEMBERS.map((member) => (
-            <div
-              key={member.name}
-              className="flex flex-col items-center gap-2 bg-white/80 backdrop-blur rounded-2xl p-4 border-2 border-slate-200 shadow-sm"
-            >
+            <div key={member.name} className={`${GLASS} flex flex-col items-center gap-2 rounded-2xl p-4`}>
               <div className="w-14 h-14 rounded-full bg-emerald-light text-emerald-dark flex items-center justify-center font-bold text-base overflow-hidden shrink-0">
                 {member.avatar ? (
                   <img src={member.avatar} alt={member.name} className="w-full h-full object-cover" />
