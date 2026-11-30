@@ -3,6 +3,7 @@ import { AppProvider, useApp } from './context/AppContext'
 import PhoneFrame from './components/PhoneFrame'
 import Layout from './components/Layout'
 import QuemSomos from './pages/QuemSomos'
+import MarketSize from './pages/MarketSize'
 import Persona from './pages/Persona'
 import FontesReceita from './pages/FontesReceita'
 import Onboarding from './pages/Onboarding'
@@ -32,6 +33,10 @@ function AppShell() {
 
   if (state.introStage === 'team') {
     return <QuemSomos onContinue={() => dispatch({ type: 'ADVANCE_INTRO' })} />
+  }
+
+  if (state.introStage === 'market') {
+    return <MarketSize onContinue={() => dispatch({ type: 'ADVANCE_INTRO' })} />
   }
 
   if (state.introStage === 'persona') {

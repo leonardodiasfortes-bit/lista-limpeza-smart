@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { Home, ScanLine, ShoppingCart, History, RotateCcw, Sparkles, AlertTriangle, Flag } from 'lucide-react'
+import { Home, ScanLine, ShoppingCart, History, RotateCcw, AlertTriangle, Flag } from 'lucide-react'
 import { FooterAdBanner } from './AdBanner'
 import Modal from './Modal'
+import Logo from './Logo'
 import { useApp } from '../context/AppContext'
 
 const TABS = [
@@ -25,12 +26,10 @@ export default function Layout({ activeTab, setActiveTab, children, onEndPresent
     <div className="min-h-full flex flex-col bg-bg text-ink">
       <header className="sticky top-0 z-40 bg-white border-b-2 border-slate-200 shadow-sm">
         <div className="max-w-4xl mx-auto px-4 pt-16 pb-2 flex items-center gap-3">
-          <div className="bg-emerald text-white rounded-2xl p-2.5">
-            <Sparkles size={28} />
-          </div>
+          <Logo />
           <div>
-            <h1 className="text-2xl font-bold leading-tight">Lista de Limpeza Inteligente</h1>
-            <p className="text-sm text-slate-500 -mt-0.5">Economia e menos desperdício em casa</p>
+            <h1 className="text-2xl font-bold leading-tight">KL's</h1>
+            <p className="text-sm text-slate-500 -mt-0.5">Lista de Limpeza Inteligente</p>
           </div>
         </div>
         <nav className="max-w-4xl mx-auto px-2 pb-2">

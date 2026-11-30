@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { Sparkles, Wand2, Feather, SprayCan, Flame, CheckCircle2 } from 'lucide-react'
+import { Wand2, Feather, SprayCan, Flame, CheckCircle2 } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import { CONSUMPTION_LEVELS, INCOME_RANGES, EXAMPLE_PROFILE } from '../data/initialData'
 import Stepper from '../components/Stepper'
+import Logo from '../components/Logo'
 
 const CONSUMPTION_ICONS = { leve: Feather, moderado: SprayCan, intenso: Flame }
 
@@ -52,10 +53,8 @@ export default function Onboarding() {
         </div>
 
         <div className="flex items-center gap-3 mb-3">
-          <div className="bg-emerald text-white rounded-2xl p-2.5">
-            <Sparkles size={28} />
-          </div>
-          <span className="font-bold text-lg text-emerald-dark">Lista de Limpeza Inteligente</span>
+          <Logo />
+          <span className="font-bold text-lg text-emerald-dark">KL's</span>
         </div>
         <h1 className="text-3xl font-extrabold mb-2 leading-tight">
           Bem-vindo! Vamos preparar sua despensa inteligente
