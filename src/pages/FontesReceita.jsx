@@ -1,4 +1,4 @@
-import { DatabaseZap, Megaphone, Handshake, Coins, RotateCcw } from 'lucide-react'
+import { DatabaseZap, Megaphone, Handshake, Coins, ArrowRight } from 'lucide-react'
 import SlideShell from '../components/SlideShell'
 import { GLASS } from '../styles/glass'
 
@@ -30,9 +30,9 @@ const TONE_STYLES = {
   amber: 'bg-amber text-white',
 }
 
-export default function FontesReceita({ onRestart }) {
+export default function FontesReceita({ onContinue }) {
   return (
-    <SlideShell step={5} totalSteps={5}>
+    <SlideShell step={5} totalSteps={6}>
       <div className="flex flex-col h-full items-center justify-center gap-6">
         <div className="text-center shrink-0">
           <div className="bg-emerald text-white rounded-2xl p-2.5 inline-flex mb-3">
@@ -64,11 +64,11 @@ export default function FontesReceita({ onRestart }) {
 
         <button
           type="button"
-          onClick={onRestart}
-          className="min-h-[52px] flex items-center gap-2 bg-navy text-white font-bold text-lg rounded-2xl px-8 py-3 shadow-md hover:bg-navy-dark transition-colors"
+          onClick={onContinue}
+          className="min-h-[52px] flex items-center gap-2 bg-navy text-white font-bold text-lg rounded-2xl px-8 py-3 shadow-[0_8px_30px_rgba(30,64,175,0.35)] hover:bg-navy-dark transition-colors"
         >
-          <RotateCcw size={22} />
-          Reiniciar Demonstração
+          Continuar
+          <ArrowRight size={22} />
         </button>
       </div>
     </SlideShell>
