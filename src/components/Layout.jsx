@@ -29,7 +29,7 @@ export default function Layout({ activeTab, setActiveTab, children, onEndPresent
         <div className={`${GLASS} rounded-3xl px-4 py-3 flex items-center gap-3`}>
           <Logo />
           <div>
-            <h1 className="text-xl font-bold tracking-tight leading-tight">KL's</h1>
+            <h1 className="text-xl font-bold tracking-tight leading-tight">Listou</h1>
             <p className="text-xs text-slate-500 -mt-0.5">Lista de Limpeza Inteligente</p>
           </div>
         </div>

@@ -55,7 +55,7 @@ export default function Onboarding() {
 
         <div className="flex items-center gap-3 mb-3">
           <Logo />
-          <span className="font-bold text-lg text-emerald-dark tracking-tight">KL's</span>
+          <span className="font-bold text-lg text-emerald-dark tracking-tight">Listou</span>
         </div>
         <h1 className="text-3xl font-extrabold tracking-tight mb-2 leading-tight">
           Bem-vindo! Vamos preparar sua despensa inteligente

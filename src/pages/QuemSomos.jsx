@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import SlideShell from '../components/SlideShell'
-import logoFull from '../assets/logo-klss.png'
+import logoIcon from '../assets/logo-icon.png'
 import avatarKeven from '../assets/avatars/avatar-1.jpg'
 import avatarLeticia from '../assets/avatars/avatar-2.jpg'
 import avatarLea from '../assets/avatars/avatar-3.jpg'
@@ -54,7 +54,11 @@ export default function QuemSomos({ onContinue }) {
   return (
     <SlideShell step={1} totalSteps={7}>
       <div className="flex flex-col items-center text-center gap-5">
-        <img src={logoFull} alt="KL's — Sua lista inteligente" className="h-24 w-auto" />
+        <div className="flex flex-col items-center gap-1">
+          <img src={logoIcon} alt="Listou" className="h-20 w-20" />
+          <p className="text-4xl font-extrabold tracking-tight text-ink leading-none">Listou</p>
+          <p className="text-slate-500 font-semibold">Sua lista inteligente</p>
+        </div>
 
         <div>
           <p className="uppercase tracking-[0.2em] text-xs font-bold text-navy mb-2">
