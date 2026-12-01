@@ -10,15 +10,30 @@ import { GLASS } from '../styles/glass'
 
 const MEMBERS = [
   { name: 'Keven Armani', role: 'CEO', bio: null, avatar: avatarKeven },
-  { name: 'Léa Mooz', role: 'COO', bio: null, avatar: avatarLea },
-  { name: 'Leonardo Ceccon', role: 'CFO', bio: null, avatar: avatarCeccon },
+  {
+    name: 'Léa Mooz',
+    role: 'COO',
+    bio: 'Supervisora Administrativa no segmento industrial, com experiência em gestão administrativa, planejamento e desenvolvimento de processos.',
+    avatar: avatarLea,
+  },
+  {
+    name: 'Leonardo Ceccon',
+    role: 'CFO',
+    bio: 'Profissional da área administrativa no segmento industrial, com experiência em recursos humanos e finanças.',
+    avatar: avatarCeccon,
+  },
   {
     name: 'Leonardo Dias',
     role: 'CIO',
-    bio: 'Profissional do comércio exterior, com habilidade de desenvolvimento e programação.',
+    bio: 'Profissional do comércio exterior, com habilidade de gestão de pessoas, desenvolvimento de sistemas e automações.',
     avatar: avatarDias,
   },
-  { name: 'Letícia Pacheco', role: 'COO', bio: null, avatar: avatarLeticia },
+  {
+    name: 'Letícia Pacheco',
+    role: 'COO',
+    bio: 'Profissional da área comercial no segmento industrial, com habilidades em planejamento e gestão.',
+    avatar: avatarLeticia,
+  },
 ]
 
 function initialsOf(name) {
@@ -32,7 +47,7 @@ function initialsOf(name) {
 
 export default function QuemSomos({ onContinue }) {
   return (
-    <SlideShell step={1} totalSteps={6}>
+    <SlideShell step={1} totalSteps={7}>
       <div className="flex flex-col items-center text-center gap-5">
         <img src={logoFull} alt="KL's — Sua lista inteligente" className="h-24 w-auto" />
 

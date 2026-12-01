@@ -33,7 +33,7 @@ const PAINS = [
 
 export default function Persona({ onContinue }) {
   return (
-    <SlideShell step={2} totalSteps={6}>
+    <SlideShell step={2} totalSteps={7}>
       <div className="flex flex-col h-full gap-4">
         <div className="text-center shrink-0">
           <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-ink leading-tight">

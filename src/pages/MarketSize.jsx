@@ -18,7 +18,7 @@ const TONE_BAR = {
 
 export default function MarketSize({ onContinue }) {
   return (
-    <SlideShell step={4} totalSteps={6}>
+    <SlideShell step={4} totalSteps={7}>
       <div className="flex flex-col h-full gap-4">
         <div className="text-center shrink-0">
           <div className="inline-flex items-center gap-1.5 bg-navy-light text-navy rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide mb-2">

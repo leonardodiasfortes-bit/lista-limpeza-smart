@@ -7,6 +7,7 @@ import MarketSize from './pages/MarketSize'
 import Persona from './pages/Persona'
 import Ganhos from './pages/Ganhos'
 import FontesReceita from './pages/FontesReceita'
+import PotencialFinanceiro from './pages/PotencialFinanceiro'
 import Encerramento from './pages/Encerramento'
 import Onboarding from './pages/Onboarding'
 import Home from './pages/Home'
@@ -51,6 +52,10 @@ function AppShell() {
 
   if (state.introStage === 'revenue') {
     return <FontesReceita onContinue={() => dispatch({ type: 'ADVANCE_INTRO' })} />
+  }
+
+  if (state.introStage === 'financial') {
+    return <PotencialFinanceiro onContinue={() => dispatch({ type: 'ADVANCE_INTRO' })} />
   }
 
   if (state.introStage === 'closing') {

@@ -107,7 +107,7 @@ function reducer(state, action) {
     }
 
     case 'ADVANCE_INTRO': {
-      const INTRO_ORDER = ['team', 'persona', 'gains', 'market', 'system', 'revenue', 'closing']
+      const INTRO_ORDER = ['team', 'persona', 'gains', 'market', 'system', 'revenue', 'financial', 'closing']
       const currentIndex = INTRO_ORDER.indexOf(state.introStage)
       const next = INTRO_ORDER[currentIndex + 1] ?? 'closing'
       return {

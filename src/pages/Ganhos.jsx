@@ -24,7 +24,7 @@ const GAIN_CREATORS = [
 
 export default function Ganhos({ onContinue }) {
   return (
-    <SlideShell step={3} totalSteps={6}>
+    <SlideShell step={3} totalSteps={7}>
       <div className="flex flex-col h-full gap-4">
         <div className="text-center shrink-0">
           <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-ink leading-tight">

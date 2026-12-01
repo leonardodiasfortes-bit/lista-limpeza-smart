@@ -4,7 +4,7 @@ import logoFull from '../assets/logo-klss.png'
 
 export default function Encerramento({ onRestart }) {
   return (
-    <SlideShell step={6} totalSteps={6}>
+    <SlideShell step={7} totalSteps={7}>
       <div className="flex flex-col items-center text-center gap-6">
         <img src={logoFull} alt="KL's — Sua lista inteligente" className="h-24 w-auto" />
 
