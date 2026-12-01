@@ -9,7 +9,12 @@ import avatarDias from '../assets/avatars/avatar-5.jpg'
 import { GLASS } from '../styles/glass'
 
 const MEMBERS = [
-  { name: 'Keven Armani', role: 'CEO', bio: null, avatar: avatarKeven },
+  {
+    name: 'Keven Armani',
+    role: 'CEO',
+    bio: 'Estudante recém-formado em Negócios Internacionais e empreendedor.',
+    avatar: avatarKeven,
+  },
   {
     name: 'Léa Mooz',
     role: 'COO',
