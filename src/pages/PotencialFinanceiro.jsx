@@ -37,7 +37,7 @@ export default function PotencialFinanceiro({ onContinue }) {
       <div className="flex flex-col h-full gap-4">
         <div className="text-center shrink-0">
           <h1 className="text-2xl md:text-3xl font-extrabold text-ink leading-tight">
-            Como apresentar o potencial financeiro?
+            Potencial financeiro
           </h1>
           <p className="text-slate-600 mt-1 max-w-2xl mx-auto text-sm">
             Com uma versão gratuita e uma assinatura premium, simulamos uma receita recorrente.
