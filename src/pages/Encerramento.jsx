@@ -16,9 +16,7 @@ export default function Encerramento({ onRestart }) {
 
         <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-ink leading-none">Obrigado!</h1>
 
-        <p className="text-slate-600 text-lg max-w-md">
-          Agradecemos a atenção de todos. Ficamos à disposição para perguntas sobre o KL's.
-        </p>
+        <p className="text-slate-600 text-lg max-w-md">Agradecemos a atenção de todos.</p>
 
         <button
           type="button"
